@@ -1,0 +1,168 @@
+/* =========================
+   Layout e Container
+   ========================= */
+#root {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.container {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 36px 32px;
+  background: #f9fafc;
+  border-radius: 18px;
+  box-shadow: 0 6px 32px rgba(0, 120, 212, 0.10);
+}
+
+/* =========================
+   Títulos
+   ========================= */
+h1 {
+  text-align: center;
+  margin-bottom: 28px;
+  color: #000000;
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   Formulário
+   ========================= */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem 1.2rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #222;
+  gap: 0.3rem;
+  margin-bottom: 0;
+}
+
+.form label.full-width {
+  grid-column: span 2;
+}
+
+.form label.half-width {
+  grid-column: span 1;
+}
+
+/* =========================
+   Inputs
+   ========================= */
+input {
+  padding: 11px 12px;
+  border: 2px solid #e0e7ef;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  background: #fff;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  outline: none;
+  margin-top: 2px;
+  box-shadow: 0 1px 4px rgba(0,120,212,0.04);
+}
+
+input:focus {
+  border-color: #0078d4;
+  background: #f0f8ff;
+  box-shadow: 0 0 0 2px #cce6ff;
+}
+
+input[aria-invalid="true"] {
+  border-color: #d32f2f;
+  background: #fff0f0;
+}
+
+/* Placeholder estilizado */
+input::placeholder {
+  color: #a0aec0;
+  font-size: 0.98rem;
+  opacity: 1;
+}
+
+/* =========================
+   Botão Principal
+   ========================= */
+.btn-principal {
+  grid-column: span 2;
+  width: 100%;
+  padding: 14px 0;
+  background: linear-gradient(90deg, #0078d4 60%, #005fa3 100%);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 4px 16px rgba(0,120,212,0.10);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.btn-principal:hover,
+.btn-principal:focus {
+  background: linear-gradient(90deg, #005fa3 60%, #0078d4 100%);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(0,120,212,0.13);
+  outline: 2px solid #005fa3;
+}
+
+/* =========================
+   Mensagens de Erro e Sucesso
+   ========================= */
+.error-msg {
+  grid-column: span 2;
+  color: #d32f2f;
+  background: #fff3f3;
+  border-radius: 6px;
+  padding: 7px 12px;
+  margin-bottom: 6px;
+  font-size: 1rem;
+  box-shadow: 0 1px 4px rgba(211,47,47,0.07);
+  border-left: 4px solid #d32f2f;
+  text-align: left;
+}
+
+.success-msg {
+  grid-column: span 2;
+  color: #388e3c;
+  background: #e8f5e9;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 16px;
+  font-size: 1.07rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(56,142,60,0.07);
+  border-left: 4px solid #388e3c;
+}
+
+/* =========================
+   Responsividade
+   ========================= */
+@media (max-width: 600px) {
+  .container {
+    max-width: 98vw;
+    padding: 18px 6px;
+  }
+  .form {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .btn-principal,
+  .error-msg,
+  .success-msg {
+    grid-column: span 1;
+  }
+  .form label.full-width,
+  .form label.half-width {
+    grid-column: span 1;
+  }
+}
